@@ -1,0 +1,6 @@
+{
+  "name": "Tichá cesta",
+  "description": "Klidný denní průvodce katolickým duchovním růstem s každodenními výzvami, adventním věncem a audio zamyšleními.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

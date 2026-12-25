@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Tichá cesta",
+    "slug": "ticha-cesta",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "tichacesta",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#F8F4EC"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "adaptiveIcon": {
+        "backgroundColor": "#F8F4EC"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-audio",
+      [
+        "expo-notifications",
+        {
+          "color": "#C59A3D"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
