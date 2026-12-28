@@ -20,6 +20,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
 export function createEmptyProgress(): UserProgress {
   return {
     completedDayIds: [],
+    savedBibleVerseKeys: [],
     lastUpdatedAt: new Date().toISOString(),
   };
 }
@@ -42,6 +43,11 @@ class WebLocalStorageService implements IStorageService {
         completedDayIds: parsed.completedDayIds.filter(
           (id): id is string => typeof id === 'string',
         ),
+        savedBibleVerseKeys: Array.isArray(parsed.savedBibleVerseKeys)
+          ? parsed.savedBibleVerseKeys.filter(
+              (key): key is string => typeof key === 'string',
+            )
+          : [],
         lastUpdatedAt:
           typeof parsed.lastUpdatedAt === 'string'
             ? parsed.lastUpdatedAt
@@ -70,6 +76,24 @@ class WebLocalStorageService implements IStorageService {
     }
     const next: UserProgress = {
       completedDayIds: Array.from(set),
+      savedBibleVerseKeys: current.savedBibleVerseKeys ?? [],
+      lastUpdatedAt: new Date().toISOString(),
+    };
+    await this.saveProgress(next);
+    return next;
+  }
+
+  async toggleSavedBibleVerse(verseKey: string): Promise<UserProgress> {
+    const current = await this.getProgress();
+    const set = new Set(current.savedBibleVerseKeys ?? []);
+    if (set.has(verseKey)) {
+      set.delete(verseKey);
+    } else {
+      set.add(verseKey);
+    }
+    const next: UserProgress = {
+      completedDayIds: current.completedDayIds,
+      savedBibleVerseKeys: Array.from(set),
       lastUpdatedAt: new Date().toISOString(),
     };
     await this.saveProgress(next);

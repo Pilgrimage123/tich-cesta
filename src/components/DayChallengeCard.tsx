@@ -12,6 +12,7 @@ interface DayChallengeCardProps {
   isCompleted: boolean;
   onToggleComplete: () => void;
   onOpenReflection: () => void;
+  onOpenBible?: () => void;
 }
 
 export function DayChallengeCard({
@@ -20,6 +21,7 @@ export function DayChallengeCard({
   isCompleted,
   onToggleComplete,
   onOpenReflection,
+  onOpenBible,
 }: DayChallengeCardProps) {
   const categoryLabel = CATEGORY_LABELS[day.category] ?? day.category;
   const dateLabel = formatLongCzechDate(day.dateIso);
@@ -113,6 +115,16 @@ export function DayChallengeCard({
           </span>
         </button>
       </div>
+
+      {day.category === 'písmo' && onOpenBible && (
+        <button
+          type="button"
+          onClick={onOpenBible}
+          className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[var(--color-accent)] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+        >
+          <span>Otevřít čtečku Písma (Marek 1–2)</span>
+        </button>
+      )}
 
       <p className="mt-4 text-xs text-[var(--color-text-muted)]">
         {day.isMajorDay

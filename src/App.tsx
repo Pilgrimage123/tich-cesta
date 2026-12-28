@@ -1,5 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Flame, Headphones, Moon, Settings as SettingsIcon, Sun } from 'lucide-react';
+import {
+  BookOpenText,
+  Flame,
+  Headphones,
+  Moon,
+  Settings as SettingsIcon,
+  Sun,
+} from 'lucide-react';
 import { buildSampleSeason } from './data/seasonData';
 import {
   DEFAULT_SETTINGS,
@@ -29,9 +36,11 @@ import { ProgressVisual } from './components/ProgressVisual';
 import { DayChallengeCard } from './components/DayChallengeCard';
 import { ReflectionView } from './components/ReflectionView';
 import { SettingsView } from './components/SettingsView';
+import { BibleReaderView } from './components/BibleReaderView';
 
 type ActiveRoute =
   | { name: 'home' }
+  | { name: 'bible' }
   | { name: 'settings' }
   | { name: 'reflection'; dayId: string };
 
@@ -172,6 +181,12 @@ export default function App() {
     }
   };
 
+  const handleToggleSaveBibleVerse = async (verseKey: string) => {
+    triggerGentleHaptic();
+    const next = await storageService.toggleSavedBibleVerse(verseKey);
+    setProgress(next);
+  };
+
   const handleUpdateSettings = async (next: AppSettings) => {
     setSettings(next);
     await storageService.saveSettings(next);
@@ -303,6 +318,18 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={() => setRoute({ name: 'bible' })}
+              className={[
+                'whitespace-nowrap shrink-0 pb-0.5 transition-colors',
+                route.name === 'bible'
+                  ? 'border-b-2 border-[var(--color-accent)] text-[var(--color-primary)]'
+                  : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]',
+              ].join(' ')}
+            >
+              Písmo
+            </button>
+            <button
+              type="button"
               onClick={() => setRoute({ name: 'settings' })}
               className={[
                 'whitespace-nowrap shrink-0 pb-0.5 transition-colors',
@@ -392,6 +419,7 @@ export default function App() {
                 onOpenReflection={() =>
                   setRoute({ name: 'reflection', dayId: selectedDay.id })
                 }
+                onOpenBible={() => setRoute({ name: 'bible' })}
               />
             </div>
 
@@ -410,6 +438,13 @@ export default function App() {
               </div>
             </aside>
           </div>
+        )}
+
+        {route.name === 'bible' && (
+          <BibleReaderView
+            savedVerseKeys={progress.savedBibleVerseKeys ?? []}
+            onToggleSaveVerse={handleToggleSaveBibleVerse}
+          />
         )}
 
         {route.name === 'reflection' && (
@@ -455,7 +490,7 @@ export default function App() {
         aria-label="Spodní navigace"
         className="fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--color-border)] bg-[var(--color-surface)]/95 backdrop-blur-md sm:hidden"
       >
-        <div className="grid h-16 grid-cols-3 items-center">
+        <div className="grid h-16 grid-cols-4 items-center">
           <button
             type="button"
             onClick={() => setRoute({ name: 'home' })}
@@ -494,6 +529,26 @@ export default function App() {
               aria-hidden="true"
             />
             <span className="text-[11px] font-medium">Zamyšlení</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setRoute({ name: 'bible' })}
+            className={[
+              'flex h-full flex-col items-center justify-center gap-1 transition-colors',
+              route.name === 'bible'
+                ? 'text-[var(--color-primary)]'
+                : 'text-[var(--color-text-muted)]',
+            ].join(' ')}
+          >
+            <BookOpenText
+              className={[
+                'h-5 w-5',
+                route.name === 'bible' ? 'text-[var(--color-accent)]' : '',
+              ].join(' ')}
+              aria-hidden="true"
+            />
+            <span className="text-[11px] font-medium">Písmo</span>
           </button>
 
           <button

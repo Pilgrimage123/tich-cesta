@@ -53,6 +53,7 @@ export interface AppSettings {
 
 export interface UserProgress {
   completedDayIds: string[];
+  savedBibleVerseKeys?: string[];
   lastUpdatedAt: string;
 }
 
@@ -60,6 +61,7 @@ export interface IStorageService {
   getProgress(): Promise<UserProgress>;
   saveProgress(progress: UserProgress): Promise<void>;
   toggleDayCompleted(dayId: string): Promise<UserProgress>;
+  toggleSavedBibleVerse(verseKey: string): Promise<UserProgress>;
   resetProgress(): Promise<UserProgress>;
   getSettings(): Promise<AppSettings>;
   saveSettings(settings: AppSettings): Promise<AppSettings>;
